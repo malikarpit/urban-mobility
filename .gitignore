@@ -1,0 +1,38 @@
+# Secrets & Environment
+.env
+*.env
+*.env.*
+!.env.example
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+npm-debug.log*
+
+# Local OS / Scratch / AI Assistant Artifacts
+.DS_Store
+Thumbs.db
+.agents/
+mac/
+.vscode/
+.idea/
+*.log
+COMMANDS_GUIDE.png
+AUDIT_AND_RUNTIME_REPORT.md
+FEATURE_IMPLEMENTATION_AND_STATISTICAL_REPORT.md

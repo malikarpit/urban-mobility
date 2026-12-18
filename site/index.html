@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Urban Mobility — Interactive Pareto/TOPSIS &amp; CO₂ Route Lab</title>
+  <meta name="description" content="Interactive TOPSIS multi-objective route optimizer, powertrain CO2 simulator, and empirical Table III benchmarks for Urban Mobility (FastAPI + React 19 + HistGradientBoosting)." />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='32' cy='20' r='7' fill='%2322c55e'/%3E%3Ccircle cx='32' cy='34' r='7' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='48' r='7' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        <span class="brand-text">
+          <strong>Urban Mobility</strong>
+          <small>FastAPI · React 19 · TOPSIS MOO</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#topsis-lab">TOPSIS Optimizer</a>
+        <a href="#co2-lab">Powertrain CO₂</a>
+        <a href="#visuals">Visual Benchmarks</a>
+        <a href="#quickstart">Mac · Windows · Docker</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="btn btn-ghost" aria-label="Toggle theme">Theme</button>
+        <a class="btn btn-primary" href="https://github.com/malikarpit/urban-mobility" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-row">
+            <span class="pill pill-live"><span class="dot"></span> Verified on Ubuntu · macOS · Windows CI</span>
+            <span class="pill">Offline-Ready · Zero API Key Needed</span>
+          </div>
+          <h1>
+            Pareto-optimal urban routing.<br />
+            <span class="gradient-text">-21.0% CO₂ &amp; R² = 0.89 ML.</span>
+          </h1>
+          <p class="hero-lead">
+            <strong>Urban Mobility</strong> pairs a FastAPI + <code>HistGradientBoostingRegressor</code> congestion forecaster with a 4-objective <strong>Pareto &amp; TOPSIS</strong> route decision engine and 6-powertrain emissions calculator—tested across 10 Pune &amp; Hyderabad corridors.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#topsis-lab">Try Live TOPSIS Sliders ↓</a>
+            <a class="btn btn-secondary" href="#co2-lab">Compare 6 Powertrains</a>
+          </div>
+        </div>
+
+        <aside class="metrics-grid" aria-label="Verified system metrics">
+          <div class="metric-card">
+            <span class="kicker">Balanced TOPSIS CO₂</span>
+            <strong class="metric-val">-21.0%</strong>
+            <span class="metric-sub">-65.7% congestion delay (+6.7% time)</span>
+          </div>
+          <div class="metric-card">
+            <span class="kicker">ML Delay Forecaster</span>
+            <strong class="metric-val">R² 0.8898</strong>
+            <span class="metric-sub">MAE 0.0578 · RMSE 0.0767 (N=5,000)</span>
+          </div>
+          <div class="metric-card">
+            <span class="kicker">TOPSIS Rank Stability</span>
+            <strong class="metric-val">85.9%</strong>
+            <span class="metric-sub">±0.05 weight jitter (100 Monte Carlo runs)</span>
+          </div>
+          <div class="metric-card">
+            <span class="kicker">Eco Mode CO₂ Cut</span>
+            <strong class="metric-val">-34.2%</strong>
+            <span class="metric-sub">Bus N=25 equity: 0.597 kg/pax (-82.7%)</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01: INTERACTIVE TOPSIS ROUTE RANKER -->
+    <section id="topsis-lab" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">01 · Interactive Multi-Criteria Decision Analysis</span>
+          <h2>Live TOPSIS &amp; Pareto Frontier Route Optimizer</h2>
+          <p class="section-sub">
+            Adjust the 4 preference weights (automatically normalized to sum to 1.0) or select a preset to watch real Pune &amp; Hyderabad corridor candidates re-rank via vector-normalized TOPSIS closeness (<code>C_i = d⁻ / (d⁺ + d⁻)</code>).
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <div class="chip-row" role="group" aria-label="Select corridor">
+            <button type="button" class="chip is-active" data-corridor="PUNE_01">Pune: Hinjewadi → Station</button>
+            <button type="button" class="chip" data-corridor="PUNE_02">Pune: Kothrud → Viman Nagar</button>
+            <button type="button" class="chip" data-corridor="HYD_02">Hyderabad: Charminar → Secunderabad</button>
+          </div>
+          <div class="chip-row" role="group" aria-label="Weight presets">
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="fastest">Fastest</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="balanced">Balanced (Paper)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="eco">Eco Priority</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel">
+            <h3>Preference Weights (Normalized)</h3>
+            <div class="slider-group">
+              <label><span>Travel Time (w_time)</span><strong class="mono" id="lblTime">0.30</strong></label>
+              <input type="range" id="slTime" min="0" max="100" value="30" />
+            </div>
+            <div class="slider-group">
+              <label><span>CO₂ Emissions (w_eco)</span><strong class="mono" id="lblEco">0.30</strong></label>
+              <input type="range" id="slEco" min="0" max="100" value="30" />
+            </div>
+            <div class="slider-group">
+              <label><span>Congestion Delay (w_traffic)</span><strong class="mono" id="lblTraffic">0.20</strong></label>
+              <input type="range" id="slTraffic" min="0" max="100" value="20" />
+            </div>
+            <div class="slider-group">
+              <label><span>Pollution Exposure (w_pollution)</span><strong class="mono" id="lblPoll">0.20</strong></label>
+              <input type="range" id="slPoll" min="0" max="100" value="20" />
+            </div>
+            <div class="callout" id="topsisSummary"></div>
+          </div>
+
+          <div class="panel">
+            <h3>Ranked Corridor Candidates</h3>
+            <div id="routeCards" class="route-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: POWERTRAIN CO2 ENGINE -->
+    <section id="co2-lab" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">02 · Congestion-Adjusted Emissions Engine</span>
+          <h2>6-Powertrain CO₂ &amp; Public Transit Equity Calculator</h2>
+          <p class="section-sub">
+            Compare tailpipe &amp; grid-adjusted CO₂ across powertrains as stop-and-go jam severity rises, including 25-rider per-passenger normalization for public buses.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel">
+            <h3>Trip Parameters</h3>
+            <div class="slider-group">
+              <label><span>Route Distance</span><strong class="mono" id="lblDist">15.0 km</strong></label>
+              <input type="range" id="slDist" min="2" max="40" value="15" />
+            </div>
+            <div class="slider-group">
+              <label><span>Severe Traffic Jam Share</span><strong class="mono" id="lblJam">20%</strong></label>
+              <input type="range" id="slJam" min="0" max="60" value="20" />
+            </div>
+            <div class="slider-group">
+              <label><span>Slow Traffic Share</span><strong class="mono" id="lblSlow">30%</strong></label>
+              <input type="range" id="slSlow" min="0" max="60" value="30" />
+            </div>
+            <p class="muted-note">Congestion multiplier increases ICE idling penalties under stop-and-go jams while EVs preserve regenerative braking efficiency.</p>
+          </div>
+
+          <div class="panel">
+            <h3>Effective CO₂ Comparison (kg / commuter)</h3>
+            <div id="co2Bars" class="bar-stack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: GENERATED DATA-DRIVEN VISUALS -->
+    <section id="visuals" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">03 · Generated Directly from Live Python Engine</span>
+          <h2>Empirical Table III Benchmarks &amp; ML Holdout Accuracy</h2>
+        </div>
+
+        <div class="visual-stack">
+          <figure class="panel visual-card">
+            <img src="./assets/strategy_benchmark_chart.svg" alt="Multi-Corridor Strategy Benchmark Table III chart across 10 Pune and Hyderabad corridors" loading="lazy" />
+          </figure>
+          <figure class="panel visual-card">
+            <img src="./assets/ml_and_powertrain_chart.svg" alt="HistGradientBoostingRegressor holdout scatter parity plot (R2 0.8898) and powertrain CO2 comparison" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: CROSS-PLATFORM QUICK START -->
+    <section id="quickstart" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">04 · First-Class macOS, Windows &amp; Docker Parity</span>
+          <h2>Run Full Stack Locally in One Command</h2>
+        </div>
+
+        <div class="qs-box panel">
+          <div class="qs-tabs" role="tablist">
+            <button type="button" class="qs-tab is-active" data-qs="mac">macOS / Linux</button>
+            <button type="button" class="qs-tab" data-qs="win">Windows (CMD / PowerShell)</button>
+            <button type="button" class="qs-tab" data-qs="docker">Docker Compose</button>
+            <button type="button" class="qs-tab" data-qs="test">Run All Tests &amp; Benchmark</button>
+          </div>
+          <div class="qs-code-wrap">
+            <button type="button" id="copyQsBtn" class="btn btn-ghost btn-sm qs-copy">Copy</button>
+            <pre class="code-block" id="qsCode"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <strong>Urban Mobility</strong> · AI-Driven Sustainable Multi-Objective Route Optimization
+        <p class="muted-note">MIT License · Engineered by Arpit.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/malikarpit/urban-mobility" target="_blank" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/malikarpit/urban-mobility/blob/main/docs/TECHNICAL_STATISTICAL_REPORT.md" target="_blank" rel="noopener noreferrer">Technical Report</a>
+        <a href="https://github.com/malikarpit/urban-mobility/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

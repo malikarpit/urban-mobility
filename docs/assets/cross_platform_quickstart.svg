@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" width="960" height="270" role="img" aria-label="Urban Mobility Cross-Platform Quick Start for macOS, Windows, and Docker">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="270" rx="16" fill="url(#bg3)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="32" y="38" fill="#f8fafc" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="700">Cross-Platform Launch — Native macOS, Windows &amp; Docker Parity</text>
+  <text x="32" y="59" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="12">Zero API key required (auto-falls back to MockTrafficProvider) · Verified in GitHub Actions across Ubuntu, macOS &amp; Windows</text>
+
+  <!-- Card 1: macOS / Linux -->
+  <rect x="32" y="78" width="286" height="164" rx="12" fill="#111c32" stroke="#1e293b"/>
+  <text x="48" y="102" fill="#38bdf8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" font-weight="700">macOS &amp; LINUX NATIVE</text>
+  <rect x="48" y="114" width="254" height="34" rx="8" fill="#070d19" stroke="#1e293b"/>
+  <text x="60" y="135" fill="#e2e8f0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5">./start.sh</text>
+  <text x="48" y="170" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5">✓ Auto-creates backend/.venv</text>
+  <text x="48" y="190" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5">✓ Runs npm ci if needed</text>
+  <text x="48" y="210" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5">✓ Clean Ctrl+C shutdown</text>
+  <text x="48" y="230" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="10.5">UI :5173 · API :8000/docs</text>
+
+  <!-- Card 2: Windows -->
+  <rect x="337" y="78" width="286" height="164" rx="12" fill="#111c32" stroke="#1e293b"/>
+  <text x="353" y="102" fill="#22c55e" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" font-weight="700">WINDOWS 10 / 11 NATIVE</text>
+  <rect x="353" y="114" width="254" height="34" rx="8" fill="#070d19" stroke="#1e293b"/>
+  <text x="365" y="135" fill="#e2e8f0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">start.bat  (or .\start.ps1)</text>
+  <text x="353" y="170" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5">✓ Safe spaces-in-path quoting</text>
+  <text x="353" y="190" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5">✓ Auto-bootstraps backend\.venv</text>
+  <text x="353" y="210" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5">✓ Native CRLF via .gitattributes</text>
+  <text x="353" y="230" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="10.5">UI :5173 · API :8000/docs</text>
+
+  <!-- Card 3: Docker -->
+  <rect x="642" y="78" width="286" height="164" rx="12" fill="#111c32" stroke="#1e293b"/>
+  <text x="658" y="102" fill="#f59e0b" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" font-weight="700">UNIVERSAL DOCKER COMPOSE</text>
+  <rect x="658" y="114" width="254" height="34" rx="8" fill="#070d19" stroke="#1e293b"/>
+  <text x="670" y="135" fill="#e2e8f0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">docker compose up --build</text>
+  <text x="658" y="170" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5">✓ Python 3.12 + Node 22 Alpine</text>
+  <text x="658" y="190" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5">✓ Optional .env (never crashes)</text>
+  <text x="658" y="210" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5">✓ Backend healthcheck gating</text>
+  <text x="658" y="230" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="10.5">macOS · Windows WSL2 · Linux</text>
+</svg>
